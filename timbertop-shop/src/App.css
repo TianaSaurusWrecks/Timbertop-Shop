@@ -1,7 +1,7 @@
 /* Global application styles */
-* {
+/* * {
   box-sizing: border-box;
-}
+} */
 
 body {
   margin: 0;
@@ -24,7 +24,7 @@ nav a {
 /* Hero */
 
 .hero {
-  posiiton: relative;
+  position: relative;
   width: 100%;
   min-height: 80vh;
 
