@@ -4,18 +4,21 @@ const Home = () => {
     return (
         <main>
             <section className="hero">
-                <video
-                className="hero-video"
-                autoPlay
-                muted
-                playsInline
-                loop
-                >
-                    <source 
-                    src="https://res.cloudinary.com/df0ypawoo/video/upload/v1786591934/Field1_vzfxww.mp4"
-                    type="video/mp4"
-                    />
-                </video>
+                <div className="video-clipper">
+                    <video
+                    
+                    className="hero-video"
+                    autoPlay
+                    muted
+                    playsInline
+                    loop
+                    >
+                        <source 
+                        src="https://res.cloudinary.com/df0ypawoo/video/upload/v1786591934/Field1_vzfxww.mp4"
+                        type="video/mp4"
+                        />
+                    </video>
+                </div>
 
                 <div className="hero-content">
                     <h1>Timbertop United</h1>

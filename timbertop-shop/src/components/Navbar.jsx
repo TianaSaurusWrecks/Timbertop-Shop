@@ -1,6 +1,12 @@
 // navbar - stateless functional component
 import { Link } from 'react-router-dom';
+import styled from 'styled-components';
+import logo from '../assets/logosquaresmall.png'
+import {
+    Nav, Brand, Logo, ClubName, NavLinks, NavItems } from '../styles/Navbar.styles';
 
+
+// main navigation container
 const Navbar = () => {
     return (
         <nav>
