@@ -1,25 +1,33 @@
 // navbar - stateless functional component
-import { Link } from 'react-router-dom';
-import styled from 'styled-components';
+// import { Link } from 'react-router-dom';
+
 import logo from '../assets/logosquaresmall.png'
 import {
-    Nav, Brand, Logo, ClubName, NavLinks, NavItems } from '../styles/Navbar.styles';
+     Nav, Brand, Logo, ClubName, NavLinks, NavItems } from '../styles/Navbar.styles';
+
+
+
+
 
 
 // main navigation container
+
 const Navbar = () => {
     return (
-        <nav>
-            <div>
-                <Link to="/">Timbertop United</Link>
-            </div>
-            <div>
-                <Link to="/">Home</Link>
-                <Link to="/products">Shop</Link>
-                <Link to="/about">About</Link>
-                <Link to="/contact">Contact</Link>
-            </div>
-        </nav>
+        <Nav>
+            <Brand to="/">
+                <Logo src={logo} alt="Timbertop United Logo" />
+                <ClubName>Timbertop United</ClubName>
+            </Brand>
+                
+            
+            <NavLinks>
+                <NavItems to="/" end>Home</NavItems>
+                <NavItems to="/products">Shop</NavItems>
+                <NavItems to="/about">About</NavItems>
+                <NavItems to="/contact">Contact</NavItems>
+            </NavLinks>
+        </Nav>
     );
 };
 

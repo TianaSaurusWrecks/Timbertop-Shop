@@ -2,7 +2,7 @@
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
-  --border: #e5e4e7;
+  /* --border: #e5e4e7; */
   --code-bg: #f4f3ec;
   --accent: #aa3bff;
   --accent-bg: rgba(170, 59, 255, 0.1);
@@ -37,7 +37,7 @@ body {
 }
 
 #root {
-  width: 1326px;
+  width: 98%;
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
@@ -56,7 +56,8 @@ h2 {
 }
 
 h1 {
-  font-size: 56px;
+  font-size: 32px;
+  font-family: Georgia, serif;
   letter-spacing: -1.68px;
   margin: 32px 0;
   @media (max-width: 1024px) {
@@ -66,6 +67,7 @@ h1 {
 }
 h2 {
   font-size: 24px;
+  font-family: Georgia, serif;
   line-height: 118%;
   letter-spacing: -0.24px;
   margin: 0 0 8px;
@@ -75,6 +77,9 @@ h2 {
 }
 p {
   margin: 0;
+  font-size: 24px;
+  font-family: Georgia, serif;
+  
 }
 
 
