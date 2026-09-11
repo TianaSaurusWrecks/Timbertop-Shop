@@ -1,4 +1,6 @@
 // Products.jsx
+// /products
+
 const Products = () => {
     return (
         <main>

@@ -47,7 +47,8 @@ nav a {
   align-items: center;
   justify-content: center;
   margin-top: 25px;
-  margin-bottom: 35px;
+  margin-bottom: 15px;
+  
   overflow: hidden;
   border: 1px solid #ccc;
 }
@@ -64,6 +65,7 @@ nav a {
   padding: 2rem;
   font-family: Georgia, serif;
   font-size: 22px;
+  
   
   
 }
