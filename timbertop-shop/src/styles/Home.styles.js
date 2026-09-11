@@ -124,7 +124,7 @@ export const TestimonialGrid = styled.div`
 // Individual testimonial
 export const TestimonialCard = styled.article`
     padding: 1rem;
-    background-color: #d8e4f6;
+    background-color: #ecf0f6;
     border-radius: 8px;
     font-style: italic;
     font-family: Georgia, serif;

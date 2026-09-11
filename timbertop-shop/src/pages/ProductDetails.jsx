@@ -1,4 +1,6 @@
 // ProductDetails.jsx
+// /products/:id
+
 const ProductDetails = () => {
     return (
     <main>
