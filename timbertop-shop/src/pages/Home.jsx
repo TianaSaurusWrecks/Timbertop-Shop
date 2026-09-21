@@ -54,21 +54,25 @@ const Home = () => {
                         image={shirt}
                         name="Timbertop United Home Shirt"
                         price={79.99}
+                        
                     />
                     <ProductCard
                         image={hoodie}
                         name="Timbertop United Hoodie"
                         price={139.99}
+                        
                     />
                     <ProductCard
                         image={scarf}
                         name="Timbertop United Scarf"
                         price={49.99}
+                        
                     />
                     <ProductCard
                         image={cap}
                         name="Timbertop United Cap"
                         price={44.99}
+                    
                     />
                 </ProductGrid>
             </FeaturedProducts>
