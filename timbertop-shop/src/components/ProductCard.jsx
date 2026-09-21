@@ -13,7 +13,11 @@ import {
 const ProductCard = ( { image, name, price } ) => {
     return (
         <ProductCardContainer>
-            <ProductImage src={image} alt={name} />
+            <ProductImage 
+            src={image} 
+            alt={name}
+           
+            />
             <ProductInfo>
                 <ProductName>{name}</ProductName>
                 <ProductPrice>${price.toFixed(2)}</ProductPrice>

@@ -5,6 +5,15 @@
 import { useEffect, useState } from 'react';
 import ProductCard from '../components/ProductCard';
 
+import {
+    ProductsPage,
+    ProductsGrid
+} from '../styles/Products.styles';
+
+
+
+
+
 const Products = () => {
     // Stores the products returned by the API
     const [products, setproducts] = useState([]);
@@ -37,7 +46,7 @@ const Products = () => {
     }, []);
 
     return (
-        <main>
+        <ProductsPage>
             <h1>Products</h1>
             {error && <p>{error}</p>}
 
@@ -45,7 +54,7 @@ const Products = () => {
                 <p>Loading products...</p>
             )}
 
-            <section>
+            <ProductsGrid>
                 {products.map((product) => (
                     <ProductCard 
                         key={product.id}
@@ -54,8 +63,8 @@ const Products = () => {
                         image={product.image}
                     />
                 ))}
-            </section>
-        </main>
+            </ProductsGrid>
+        </ProductsPage>
     );
 };
 

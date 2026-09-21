@@ -38,6 +38,45 @@ router.get('/', async (req, res) => {
     }
 });
 
+// GET /api/products/:id
+router.get('/:id', async (req, res) => {
+    try {
+        // req.params from the url - Firestore document id
+        const productId = req.params.id;
+
+        // look for the product document using the ID supplied in the URL
+        const documentReference = db
+            .collection('products')
+            .doc(productId);
+
+        const documentSnapshot = await documentReference.get();
+
+        if (!documentSnapshot.exists) {
+            return res.status(404).json({
+                error: 'Product not found'
+            });
+        }
+
+        // Combine the firestore doc id with the product data
+        const product = {
+            id: documentSnapshot.id,
+            ...documentSnapshot.data()
+        };
+
+        // return the product as json
+        res.status(200).json(product);
+    } catch (error) {
+        console.error('Error retrieving product:', error);
+        res.status(500).json({
+            error: 'Unable to retrieve product'
+        });
+    }
+});
+
+    
+
+
+
 
 // Create a product
 router.post('/', async (req, res) => {
@@ -53,7 +92,7 @@ router.post('/', async (req, res) => {
         }
 
         // Add the validated product to Firestore
-        const documentreference = await db
+        const documentReference = await db
             .collection('products')
             .add(value);
 
@@ -73,6 +112,56 @@ router.post('/', async (req, res) => {
 
 });
 
+
+
+// update a product PUT api/products/:id
+// data validated with Joi before saving
+router.put('/:id', async (req, res) => {
+    try {
+        // validate the data sent in the request body 
+        const { error, value } = productSchema.validate(req.body);
+
+        if (error) {
+            return res.status(400).json({
+                error: error.details[0].message
+            });
+        }
+
+        // Get the product id from the URL
+        const productId = req.params.id;
+
+        // create a reference to the existing forestore document
+        const documentReference = db
+            .collection('products')
+            .doc(productId);
+
+        // check the product exists
+        const documentSnapshot = await documentReference.get();
+
+        if (!documentSnapshot.exists) {
+            return res.status(404).json({
+                error: 'Product not found'
+            });
+        }
+
+        // Update the existing product with the validated data
+        await documentReference.update(value);
+
+        res.status(200).json({
+            message: 'Product updated successfully',
+            id: productId,
+            product: value
+        });
+
+    } catch (error) {
+        console.error('Error updating product:', error);
+
+        res.status(500).json({
+            error: 'Unable to update product'
+        });
+    }
+});
+
+
+
 module.exports = router;
-
-

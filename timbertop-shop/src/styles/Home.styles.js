@@ -28,47 +28,67 @@ export const ProductGrid = styled.div`
     gap: 1.5rem;
     max-width: 100%;
     margin: 0 auto;
+
+
+
     @media (max-width: 1024px) {
         grid-template-columns: repeat(3, 1fr);
     }
+
     @media (max-width: 768px) {
         grid-template-columns: repeat(2, 1fr);
     }
+
     @media (max-width: 480px) {
         grid-template-columns: 1fr;
     }
 `;
 
+
+
+
 // Individual product card
 export const ProductCardContainer = styled.article`
-    background-color: #eaeff0;
+    border: 1px solid #e0e0e0;
     border-radius: 8px;
     overflow: hidden;
+    background-color: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
 `;
 
 // Product Image
 export const ProductImage = styled.img`
-    width: 100%;
-    height: 280px;
-    object-fit: cover;
+    width: 80%;
+    height: 200px;
+    object-fit: contain;
     display: block;
+    margin: 0 auto;
 `;
 
 // Product Info
 export const ProductInfo = styled.div`
     padding: 1rem;
+    text-align: center;
 `;
 
 // Product Name
 export const ProductName = styled.h3`
     margin: 0 0 0.5rem;
     font-family: Georgia, serif;
+    font-size: 18px;
+    min-height: 44px;
 `;
 
 // Product Price
 export const ProductPrice = styled.p`
     margin: 0;
     font-weight: bold;
+    font-size: 20px;
 `;
 
 export const ShopButton = styled(Link)`
