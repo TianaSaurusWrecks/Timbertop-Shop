@@ -162,6 +162,43 @@ router.put('/:id', async (req, res) => {
     }
 });
 
+// Delete route /api/products/:id
+router.delete('/:id', async (req, res) =>{
+    try {
+        // get the product id from url
+        const productId = req.params.id;
+
+        // create a reference to the product document in firestore
+        const documentReference = db
+            .collection('products')
+            .doc(productId);
+
+        // check if product exists
+        const documentSnapshot = await documentReference.get();
+
+        if (!documentSnapshot.exists) {
+            return res.status(404).json({
+                error: 'Product not found'
+            });
+        }
+
+        // Delete the product from firestore
+        await documentReference.delete();
+
+        res.status(200).json({
+            message: 'Product deleted successfully',
+            id: productId
+        });
+
+    } catch (error) {
+        console.error('Error deleting product:', error);
+
+        
+        res.status(500).json({
+            error: 'Unable to delete product'
+        });
+    }
+});
 
 
 module.exports = router;
