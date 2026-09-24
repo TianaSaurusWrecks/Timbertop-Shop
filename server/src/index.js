@@ -10,6 +10,8 @@ const cors = require('cors');
 
 // Import product routes
 const productRoutes = require('./routes/products');
+// Import user routes
+const userRoutes = require('./routes/users');
 
 
 // Create an Express application
@@ -19,8 +21,9 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-// connect product routes
+// connect product and user routes
 app.use('/api/products', productRoutes);
+app.use('/api/users', userRoutes); 
 
 // Set the PORT
 const PORT = 3000;
