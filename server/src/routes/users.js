@@ -2,8 +2,10 @@
 
 const express = require('express');
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 const Joi = require('joi');
 const db = require('../config/firebase');
+const authenticateToken = require('../middleware/authMiddleware');
 
 
 const router = express.Router();
@@ -116,13 +118,26 @@ router.post('/login', async (req, res) => {
             });
         }
 
+        // create a JWT after password has been verified, expires after 1 hour
+        const token = jwt.sign(
+            {
+                userId: document.id,
+                isAdmin: user.isAdmin
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: '1h'
+            }
+        );
+
         // if password matches return basic user info NOT password or hash
         res.status(200).json({
             message: 'Login successful',
             id: document.id,
             username: user.username,
             email: user.email,
-            isAdmin: user.isAdmin
+            isAdmin: user.isAdmin,
+            token: token
         });
 
     } catch (error) {
@@ -133,6 +148,15 @@ router.post('/login', async (req, res) => {
         });
     }
     
+});
+
+// GET /api/users/profile      testing
+router.get('/profile', authenticateToken, (req, res) => {
+    // the middleware has already verified the token
+    res.status(200).json({
+        message: 'You have accessed a protected route!',
+        user: req.user
+    });
 });
 
 
