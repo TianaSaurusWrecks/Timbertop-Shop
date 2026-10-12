@@ -6,6 +6,7 @@ const jwt = require('jsonwebtoken');
 const Joi = require('joi');
 const db = require('../config/firebase');
 const authenticateToken = require('../middleware/authMiddleware');
+const authorizeAdmin = require('../middleware/adminMiddleware');
 
 
 const router = express.Router();
@@ -159,5 +160,14 @@ router.get('/profile', authenticateToken, (req, res) => {
     });
 });
 
+// admin-only route
+router.get('/admin', authenticateToken, authorizeAdmin, (req, res) => {
+    res.status(200).json({
+        message: 'Welcome, admin! You have accessed the admin-only route.'
+    });
+}
+
+
+);
 
 module.exports = router;
