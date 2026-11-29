@@ -1,9 +1,5 @@
-
+import { useEffect, useState } from 'react';
 import ProductCard from '../components/ProductCard';
-import shirt from '../assets/Shirt_TU.png';
-import hoodie from '../assets/Hoodie_TU.png';
-import scarf from '../assets/Scarf_TU.png';
-import cap from '../assets/cap_TU.png';
 
 import {
     FeaturedProducts,
@@ -18,8 +14,50 @@ import {
     ReviewerName,
 } from '../styles/Home.styles';
 
+// Products to display in the featured section
+const featuredProductNames = [
+    'Timbertop United Home Shirt',
+    'Timbertop United Hoodie',
+    'Timbertop United Scarf',
+    'Timbertop United Cap'
+];
 
 const Home = () => {
+
+    const [products, setProducts] = useState([]);
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(true);
+
+    // Retrieve products from the REST API
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const response = await fetch(
+                    'http://localhost:3000/api/products'
+                );
+
+                if (!response.ok) {
+                    throw new Error('Unable to retrieve products');
+                }
+
+                const data = await response.json();
+                setProducts(data);
+
+            } catch (error) {
+                console.error('Error fetching featured products:', error);
+                setError('Unable to load featured products. Please try again later.');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchProducts();
+    }, []);
+
+    // Select the four featured products from the API results
+    const featuredProducts = featuredProductNames
+        .map(name => products.find(product => product.name === name))
+        .filter(Boolean);
     return (
         <main>
             <section className="hero">
@@ -49,33 +87,30 @@ const Home = () => {
             {/* Featured Products Section */}
             <FeaturedProducts>
                 <FeaturedHeading>Featured Products</FeaturedHeading>
+                {loading && <p>Loading featured products...</p>}
+
+                {error && <p>{error}</p>}
+
+                {!loading && !error && (
                 <ProductGrid>
-                    <ProductCard
-                        image={shirt}
-                        name="Timbertop United Home Shirt"
-                        price={79.99}
-                        
-                    />
-                    <ProductCard
-                        image={hoodie}
-                        name="Timbertop United Hoodie"
-                        price={139.99}
-                        
-                    />
-                    <ProductCard
-                        image={scarf}
-                        name="Timbertop United Scarf"
-                        price={49.99}
-                        
-                    />
-                    <ProductCard
-                        image={cap}
-                        name="Timbertop United Cap"
-                        price={44.99}
-                    
-                    />
+                   {featuredProducts.map(product => (
+                            <ProductCard
+                                key={product.id}
+                                id={product.id}
+                                name={product.name}
+                                price={product.price}
+                                image={product.image}
+                                stock={product.stock}
+                            />
+                        ))} 
                 </ProductGrid>
+                )}
+
+                {!loading && !error && featuredProducts.length === 0 && (
+                    <p>No featured products are currently available.</p>
+                )}
             </FeaturedProducts>
+            
 
             {/* Testimonials section */}
             <Testimonials>
