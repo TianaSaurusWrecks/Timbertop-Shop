@@ -59,6 +59,7 @@ export const ProductCardContainer = styled.article`
     transform: translateY(-4px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
+    
 `;
 
 // Product Image
@@ -89,11 +90,69 @@ export const ProductPrice = styled.p`
     margin: 0;
     font-weight: bold;
     font-size: 20px;
+    color: #333;
 `;
 
+export const AddToCartButton = styled.button`
+   display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 2rem;
+    background-color: #375725;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 10px;
+    margin-bottom: 15px;
+    transition: background-color 0.3s ease;
+    border: none;
+    appearance: none;
+    
+    &:hover {
+        background-color: #4ca740;
+        }
+`;
+
+
+export const ViewDetailsButton = styled(Link)`
+   display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.8rem;
+    background-color: #8b0000;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 10px;
+    transition: background-color 0.3s ease;
+    
+    
+    &:hover {
+        background-color: #b43333;
+        }
+`;
+
+
+export const CartMessage = styled.p`
+    color: #1f5c3a;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 8px;
+`;
+
+
+
 export const ShopButton = styled(Link)`
-    display: inline-block;
-    padding: 0.8rem 1.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.8rem;
     background-color: #8b0000;
     color: white;
     text-decoration: none;
@@ -105,13 +164,16 @@ export const ShopButton = styled(Link)`
     transition: background-color 0.3s ease;
 
     &:hover {
-        background-color: #6d0000;
+        background-color: #b43333;
         }
     `;
 
+
+
+
 // Testimonials Section
 export const Testimonials = styled.section`
-    padding: 5rem ;
+    padding: 1rem ;
     text-align: center;
 `;
 
@@ -164,3 +226,4 @@ export const ReviewerName = styled.span`
     font-size: 0.9rem;
     
 `;
+

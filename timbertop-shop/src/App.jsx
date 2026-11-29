@@ -2,7 +2,7 @@
 // Defines the app's navigation structure using react router
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-
+import Cart from './pages/Cart';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import './App.css';
@@ -27,6 +27,7 @@ function App() {
             <Route path="/products/:id" element={<ProductDetails />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/cart" element={<Cart />} />
             <Route path="/category/:category" element={<Category />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
