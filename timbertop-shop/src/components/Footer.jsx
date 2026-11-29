@@ -1,4 +1,4 @@
-// Footer.jsx
+// Footer.jsx     Stateless Functional Component
 
 import {
     FooterContainer,
