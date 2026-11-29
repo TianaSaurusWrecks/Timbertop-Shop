@@ -1,3 +1,4 @@
+/* index.css */
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -87,8 +88,8 @@ p {
 
 
 .video-clipper {
-  width: 1080px;
-  height: 540px;
+  width: 900px;
+  height: 440px;
   overflow: hidden;
   position: relative;
 }

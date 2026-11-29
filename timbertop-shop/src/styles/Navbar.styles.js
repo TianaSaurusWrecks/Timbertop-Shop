@@ -7,7 +7,7 @@ export const Nav = styled.nav`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1rem 2rem;
+    padding: 0.6rem 2rem;
     background-color: #d8e4f6;
 `;
 

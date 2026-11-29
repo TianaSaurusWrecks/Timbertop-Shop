@@ -1,6 +1,6 @@
 // navbar - stateless functional component
 // import { Link } from 'react-router-dom';
-
+import { useCart } from '../context/CartContext';
 import logo from '../assets/logosquaresmall.png'
 import {
      Nav, Brand, Logo, ClubName, NavLinks, NavItems } from '../styles/Navbar.styles';
@@ -13,6 +13,8 @@ import {
 // main navigation container
 
 const Navbar = () => {
+    const { cart } = useCart();
+
     return (
         <Nav>
             <Brand to="/">
@@ -26,6 +28,9 @@ const Navbar = () => {
                 <NavItems to="/products">Shop</NavItems>
                 <NavItems to="/about">About</NavItems>
                 <NavItems to="/contact">Contact</NavItems>
+                <NavItems to="/cart">
+                    Cart ({cart.reduce((total, item) => total + item.quantity, 0)})
+                </NavItems>
             </NavLinks>
         </Nav>
     );

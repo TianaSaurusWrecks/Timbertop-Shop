@@ -91,7 +91,7 @@ const Home = () => {
                         <ReviewerName>- Mary Lou</ReviewerName>
                     </TestimonialCard>
                     <TestimonialCard>
-                        <TestimonialText>"Authentic product and exactly as pictured!"</TestimonialText>
+                        <TestimonialText>"Authentic & lovely product!"</TestimonialText>
                         <ReviewerName>- Susan Lee</ReviewerName>
                     </TestimonialCard>
                 </TestimonialGrid>
