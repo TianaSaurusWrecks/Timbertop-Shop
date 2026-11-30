@@ -1,7 +1,7 @@
 // NotFound.jsx
-// NotFound.jsx
+// class-based component
 
-import React, { Component } from "react";
+import { Component } from "react";
 import notFoundImage from "../assets/404.jpg";
 
 class NotFound extends Component {

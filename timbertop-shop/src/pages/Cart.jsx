@@ -2,7 +2,7 @@
 
 
 import { useCart } from '../context/CartContext';
-import { Link } from 'react-router-dom';
+
 import { ShopButton } from '../styles/Home.styles';
 
 const Cart = () => {

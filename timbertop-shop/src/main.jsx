@@ -6,6 +6,7 @@ import App from './App.jsx';
 import { CartProvider } from './context/CartContext';
 import './index.css';
 
+// create React root where the app will render
 createRoot(document.getElementById('root')).render(
     <StrictMode>
         <CartProvider>
