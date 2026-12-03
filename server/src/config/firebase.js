@@ -4,8 +4,11 @@
 const { initializeApp, cert } = require('firebase-admin/app');
 const { getFirestore } = require('firebase-admin/firestore');
 
-// Import the private service account key
-const serviceAccount = require('../../serviceAccountKey.json');
+// use Vercel env otherwise local
+const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
+    ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
+    : require('../../serviceAccountKey.json');
+
 
 // Initialise Firebase Admin
 initializeApp({
