@@ -15,6 +15,7 @@ const productRoutes = require('./routes/products');
 const userRoutes = require('./routes/users');
 
 
+
 // Create an Express application
 const app = express();
 
@@ -27,7 +28,7 @@ app.use('/api/products', productRoutes);
 app.use('/api/users', userRoutes); 
 
 // Set the PORT
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Test route
 app.get('/', (req, res) => {

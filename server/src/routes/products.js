@@ -1,11 +1,12 @@
 // Product Routes
 // Handles requests relating to Timbertop United products
-
 const express = require('express');
 const Joi = require('joi');
 
 
 const db = require('../config/firebase');
+const authenticateToken = require('../middleware/authMiddleware');
+const authorizeAdmin = require('../middleware/adminMiddleware');
 
 const router = express.Router();
 
@@ -74,12 +75,8 @@ router.get('/:id', async (req, res) => {
 });
 
     
-
-
-
-
 // Create a product
-router.post('/', async (req, res) => {
+router.post('/', authenticateToken, authorizeAdmin, async (req, res) => {
     try {
         // Validate the data sent by the client
         const { error, value } = productSchema.validate(req.body);
@@ -116,7 +113,7 @@ router.post('/', async (req, res) => {
 
 // update a product PUT api/products/:id
 // data validated with Joi before saving
-router.put('/:id', async (req, res) => {
+router.put('/:id', authenticateToken, authorizeAdmin, async (req, res) => {
     try {
         // validate the data sent in the request body 
         const { error, value } = productSchema.validate(req.body);
@@ -163,7 +160,7 @@ router.put('/:id', async (req, res) => {
 });
 
 // Delete route /api/products/:id
-router.delete('/:id', async (req, res) =>{
+router.delete('/:id', authenticateToken, authorizeAdmin, async (req, res) =>{
     try {
         // get the product id from url
         const productId = req.params.id;

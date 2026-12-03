@@ -1,6 +1,6 @@
 // ProductDetails.jsx
 // /products/:id
-
+import API_URL from '../config/api';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ProductDetailImage } from '../styles/Products.styles';
@@ -24,7 +24,7 @@ const ProductDetails = () => {
         const fetchProduct = async () => {
             try {
                 const response = await fetch(
-                    `http://localhost:3000/api/products/${id}`
+                    fetch(`${API_URL}/api/products/${id}`)
                 );
 
                 if (!response.ok) {
