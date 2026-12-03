@@ -11,7 +11,7 @@ const AdminDashboard = () => {
             <section className="admin-sections">
                 <div className="admin-card">
                     <h2>Manage Products</h2>
-                    <p>View, add, edit and delete shop products.</p>
+                    <p>View, add, edit and delete shop products and inventory.</p>
                     <button onClick={() => navigate('/admin/products')}>
                         Manage Products
                     </button>

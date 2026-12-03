@@ -34,7 +34,7 @@ const Home = () => {
         const fetchProducts = async () => {
             try {
                 const response = await fetch(
-                    fetch(`${API_URL}/api/products`)
+                    `${API_URL}/api/products`
                 );
 
                 if (!response.ok) {

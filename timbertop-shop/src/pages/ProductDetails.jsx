@@ -24,7 +24,7 @@ const ProductDetails = () => {
         const fetchProduct = async () => {
             try {
                 const response = await fetch(
-                    fetch(`${API_URL}/api/products/${id}`)
+                    `${API_URL}/api/products/${id}`
                 );
 
                 if (!response.ok) {
