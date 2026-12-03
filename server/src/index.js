@@ -15,6 +15,7 @@ const productRoutes = require('./routes/products');
 const userRoutes = require('./routes/users');
 
 
+
 // Create an Express application
 const app = express();
 

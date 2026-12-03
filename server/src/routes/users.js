@@ -11,6 +11,9 @@ const authorizeAdmin = require('../middleware/adminMiddleware');
 
 const router = express.Router();
 
+
+
+
 // Joi validation schema for user registration
 const userSchema = Joi.object({
     username: Joi.string().trim().min(3).required(),
@@ -158,6 +161,63 @@ router.get('/profile', authenticateToken, (req, res) => {
         message: 'You have accessed a protected route!',
         user: req.user
     });
+});
+
+// GET all users (admin only)
+router.get('/', authenticateToken, authorizeAdmin, async (req, res) => {
+    try {
+        const snapshot = await db.collection('users').get();
+
+        const users = snapshot.docs.map((document) => {
+            const user = document.data();
+
+            return {
+                id: document.id,
+                username: user.username,
+                email: user.email,
+                isAdmin: user.isAdmin
+            };
+        });
+        res.status(200).json(users);
+    } catch (error) {
+        console.error('Error retrieving users:', error);
+
+        res.status(500).json({
+            error: 'Unable to retrieve users'
+        });
+    }
+});
+
+// DELETE a user (admin only)
+router.delete('/:id', authenticateToken, authorizeAdmin, async (req, res) => {
+    try {
+        const userId = req.params.id;
+
+        // prevent an admin from deleting their own account
+        if (userId === req.user.userId) {
+            return res.status(400).json({
+                error: 'You cannot delete your own account'
+            });
+        }
+        const userRef = db.collection('users').doc(userId);
+        const userDoc = await userRef.get();
+
+        if (!userDoc.exists) {
+            return res.status(404).json({
+                error: 'User not found'
+            });
+        }
+        await userRef.delete();
+
+        res.status(200).json({
+            message: 'User deleted successfully'
+        });
+    } catch (error) {
+        console.error('Error deleting user:', error);
+        res.status(500).json({
+            error: 'Unable to delete user'
+        });
+    }
 });
 
 // admin-only route

@@ -77,3 +77,298 @@ nav a {
   color: #8b0000;
   
 }
+
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 10px 25px;
+}
+
+
+.about-content h2 {
+  font-size: 1.6rem;
+  margin-top: 35px;
+  margin-bottom: 15px;
+  color: #2d6a3f;
+}
+
+.about-content p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 20px;
+  margin-top: 0px;
+}
+
+.about-team-photo {
+  display: block;
+  width: 100%;
+  max-width: 550px;
+  height: auto;
+  margin: 35px auto;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* Contact information */
+
+.contact-content {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 25px;
+}
+.contact-info {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.contact-info h2 {
+  font-size: 1.6rem;
+  color: #2d6a3f;
+  margin-bottom: 20px;
+}
+
+.contact-info > p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.contact-info h3 {
+  font-size: 1.05rem;
+  margin-bottom: 5px;
+}
+
+/* Display contact details in one row */
+.contact-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 45px;
+}
+
+.contact-info h2,
+.contact-info > p {
+  flex-basis: 100%;
+}
+
+.contact-info h3 {
+  margin: 0;
+}
+
+.contact-info h3 + p {
+  margin: 0;
+}
+/* Contact form */
+
+.contact-form-section {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-form-section h2 {
+  font-size: 1.6rem;
+  color: #2d6a3f;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.contact-form-section p {
+  font-size: 20px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+.contact-form label {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid #2d6a3f;
+  border-color: #2d6a3f;
+}
+
+.contact-form button {
+  margin-top: 15px;
+  padding: 13px 20px;
+  background-color: #2d6a3f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.contact-form button:hover {
+  background-color: #225331;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .contact-hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .contact-content {
+    padding: 20px;
+  }
+}
+
+
+.admin-dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 50px 25px;
+  text-align: center;
+}
+
+.admin-dashboard h1 {
+  margin-bottom: 10px;
+}
+
+.admin-dashboard > p {
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.admin-sections {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.admin-card {
+  padding: 35px 25px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #fff;
+}
+
+.admin-card h2 {
+  color: #2d6a3f;
+  margin-bottom: 15px;
+}
+
+.admin-card p {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.admin-card button {
+  padding: 12px 22px;
+  background-color: #2d6a3f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.admin-card button:hover {
+  background-color: #225331;
+}
+
+@media (max-width: 650px) {
+  .admin-sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.manage-users {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px;
+}
+
+.manage-users h1 {
+    margin-bottom: 30px;
+    color: #222;
+}
+
+.manage-users table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    margin-top: 20px;
+}
+
+.manage-users th,
+.manage-users td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.manage-users th {
+    background-color: #222;
+    color: #fff;
+    font-weight: 600;
+}
+
+.manage-users tr:hover {
+    background-color: #f5f5f5;
+}
+
+.manage-users button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    background-color: #c0392b;
+    color: #fff;
+    cursor: pointer;
+}
+
+.manage-users button:hover {
+    background-color: #a93226;
+}
+
+.manage-users .error-message {
+    color: #c0392b;
+    margin-bottom: 15px;
+}
+
+.manage-users .success-message {
+    color: #218838;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 650px) {
+    .manage-users {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .manage-users th,
+    .manage-users td {
+        padding: 10px;
+    }
+}
+
