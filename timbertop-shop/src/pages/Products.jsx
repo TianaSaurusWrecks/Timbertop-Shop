@@ -1,7 +1,7 @@
 // Products.jsx
 // /products
 // Retrieves products from the Express REST API
-
+import API_URL from '../config/api';
 import { useEffect, useState } from 'react';
 import ProductCard from '../components/ProductCard';
 
@@ -26,7 +26,7 @@ const Products = () => {
         const fetchProducts = async () => {
             try {
                 const response = await fetch(
-                    'http://localhost:3000/api/products'
+                    `${API_URL}/api/products`
                 );
 
                 if (!response.ok) {

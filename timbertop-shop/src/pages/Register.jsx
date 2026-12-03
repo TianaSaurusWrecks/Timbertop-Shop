@@ -1,3 +1,4 @@
+import API_URL from '../config/api';
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 
@@ -29,7 +30,7 @@ const Register = () => {
 
         try {
             const response = await fetch(
-                'http://localhost:3000/api/users',
+                `${API_URL}/api/users`,
                 {
                     method: 'POST',
                     headers: {

@@ -1,3 +1,4 @@
+import API_URL from '../config/api';
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
@@ -10,31 +11,39 @@ const ManageUsers = () => {
     const [error, setError] = useState('');
     const [successMessage, setSuccessMessage] = useState('');
 
-    // fetch all users
-    const fetchUsers = async () => {
-        try {
-            const response = await fetch('http://localhost:3000/api/users', {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            });
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.error || 'Unable to retrieve users');
-            }
-            setUsers(data);
-        } catch (error) {
-            console.error('Error fetching users:', error);
-            setError(error.message);
-        } finally {
-            setLoading(false);
-        }
-    };
     
+   
     useEffect(() => {
+        const fetchUsers = async () => {
+            try {
+                const response = await fetch(`${API_URL}/api/users`, {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Unable to retrieve users');
+                }
+
+                setUsers(data);
+
+            } catch (error) {
+                console.error('Error fetching users:', error);
+                setError(error.message);
+
+            } finally {
+                setLoading(false);
+            }
+        };
+
         fetchUsers();
-    }, []);
+
+    }, [token]);
+
+
 
     //delete a user
     const handleDelete = async (userId) => {
@@ -49,7 +58,7 @@ const ManageUsers = () => {
 
         try {
             const response = await fetch(
-                `http://localhost:3000/api/users/${userId}`,
+                `${API_URL}/api/users/${userId}`,
                 {
                     method: 'DELETE',
                     headers: {

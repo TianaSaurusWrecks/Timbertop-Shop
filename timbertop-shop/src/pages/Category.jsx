@@ -1,5 +1,5 @@
 // Category.jsx
-
+import API_URL from '../config/api';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
@@ -25,7 +25,7 @@ const Category = () => {
                 setError('');
 
                 const response = await fetch(
-                    'http://localhost:3000/api/products',
+                    `${API_URL}/api/products`,
                     { signal: controller.signal }
                 );
 
